@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Soundtrack</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific Styles for Song List */
+        .song-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .song-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .song-item:hover {
+            transform: scale(1.02);
+        }
+        .album-art {
+            width: 60px;
+            height: 60px;
+            background: #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .album-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .song-info {
+            text-align: left;
+            flex-grow: 1;
+        }
+        .song-info h4 {
+            margin: 0;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        .song-info p {
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .play-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-bg"></div>
+    
+    <div class="container">
+        <h2>Songs That Remind Me of You 🎵</h2>
+        <p>Every time I hear these, I think of your smile.</p>
+
+        <div class="song-list">
+            
+            <div class="song-item" onclick="window.open('https://youtu.be/4nkg76Tx3JQ', '_blank')">
+                <div class="album-art">
+                    <img src="song1.jpg" alt="Album">
+                </div>
+                <div class="song-info">
+                    <h4>Tapur Tupur Brishti Nopur</h4>
+                    <p>Arnab Dutta • "Because you are my Rosogolla"</p>
+                </div>
+                <div class="play-icon">▶</div>
+            </div>
+
+            <div class="song-item" onclick="window.open('https://youtu.be/7UbpNPb255k', '_blank')">
+                <div class="album-art">
+                    <img src="song2.jpg" alt="Album">
+                </div>
+                <div class="song-info">
+                    <h4>Ki Name Deke Bolbo Tomake</h4>
+                    <p>Miftah Zaman • "I am speechless in your LOVE"</p>
+                </div>
+                <div class="play-icon">▶</div>
+            </div>
+
+            <div class="song-item" onclick="window.open('https://youtu.be/65QLxqGEN0M', '_blank')">
+                <div class="album-art">
+                    <img src="song3.jpg" alt="Album">
+                </div>
+                <div class="song-info">
+                    <h4>Ke Prothom Kache Esechi</h4>
+                    <p>Sharalipi & Apu Aman • "I have come first at 01:00 a.m"</p>
+                </div>
+                <div class="play-icon">▶</div>
+            </div>
+
+        </div>
+
+        <a href="dashboard.html" class="btn btn-secondary">Back to Box</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Funny Moments</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific Styles for Funny Moments */
+        .funny-grid {
+            display: grid;
+            gap: 20px;
+            margin: 30px 0;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        .funny-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+        .funny-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        .emoji-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+            animation: shake 3s infinite;
+        }
+        .funny-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-bg"></div>
+
+    <div class="container">
+        <h1>Funny Moments 😂</h1>
+        <p>Because laughter is why I fell for you.</p>
+
+        <div class="funny-grid">
+            
+            <div class="funny-card">
+                <span class="emoji-icon"> 🌱</span>
+                <h3>The Rescue Incident</h3>
+                <p>Remember how we used to ride around on the bike and “rescue” little plants from random places? 🌱😆
+We weren’t stealing… we were just on our cute little mission to save the world together. 🚴‍♂️💨</p>
+            </div>
+
+            <div class="funny-card">
+                <span class="emoji-icon"> 🚌</span>
+                <h3>Partners in Crime</h3>
+                <p>Can you Remember that one time we went by bus… and somehow forgot to pay the fare? 😅
+Not criminals, just two legends testing our luck together. 🚌✨</p>
+            </div>
+
+            <div class="funny-card">
+                <span class="emoji-icon">🧑🏻‍⚖️</span>
+                <h3>High Court Punishment System</h3>
+                <p>Whenever one of us made a mistake, it was instant ear-holding sit-ups on a video call…
+Full live telecast, proper court proceedings included! 😂</p>
+            </div>
+
+            <div class="funny-card">
+                <span class="emoji-icon">👻</span>
+                <h3>Horror Specialist</h3>
+                <p>Whenever you sat by the window in the evening to study,
+I’d scare you with ghost stories… and you’d get so scared you’d run off and hide in bed! 😂</p>
+            </div>
+
+        </div>
+
+        <a href="dashboard.html" class="btn btn-secondary">Back to Box</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

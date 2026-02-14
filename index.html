@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Her ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital@1&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="heart-bg"></div>
+
+    <div class="container gift-container">
+        <h1>A Special Surprise For You</h1>
+        <br>
+        <div class="box-body" onclick="openGift()">
+            <div class="box-lid"></div>
+        </div>
+        <p style="margin-top: 20px; opacity: 0.8;">Tap the box to open</p>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function openGift() {
+            const lid = document.querySelector('.box-lid');
+            lid.style.transform = 'translateY(-60px) rotate(-10deg)';
+            setTimeout(() => {
+                window.location.href = 'password.html';
+            }, 800);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+/* --- VARIABLES & RESET --- */
+:root {
+    --primary: #ff4d6d;
+    --secondary: #ffb6c1;
+    --cream: #fff5e4;
+    --dark: #333;
+    --glass: rgba(255, 255, 255, 0.6);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --font-head: 'Lora', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, var(--cream), var(--secondary));
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-head);
+    color: var(--primary);
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* --- UTILITIES --- */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.btn {
+    background: var(--primary);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--primary);
+}
+
+/* --- ANIMATED BACKGROUND HEARTS --- */
+.heart-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    bottom: -100px;
+    background-color: var(--primary);
+    display: inline-block;
+    height: 30px;
+    width: 30px;
+    margin: 0 10px;
+    transform: rotate(-45deg);
+    opacity: 0.6;
+    animation: float 6s linear infinite;
+}
+
+.heart:before, .heart:after {
+    content: "";
+    position: absolute;
+    height: 30px;
+    width: 30px;
+    background-color: var(--primary);
+    border-radius: 50%;
+}
+.heart:before { top: -15px; left: 0; }
+.heart:after { left: 15px; top: 0; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(-45deg) scale(0.8); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-100vh) rotate(-45deg) scale(1); opacity: 0; }
+}
+
+/* --- PAGE 1: GIFT BOX --- */
+.gift-container {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.box-body {
+    width: 150px;
+    height: 150px;
+    background: var(--primary);
+    position: relative;
+    border-radius: 10px;
+    cursor: pointer;
+    animation: bounce 2s infinite;
+}
+
+.box-lid {
+    width: 170px;
+    height: 40px;
+    background: #d63350;
+    position: absolute;
+    top: -30px;
+    left: -10px;
+    border-radius: 5px;
+    transition: transform 0.5s;
+}
+
+.box-body:hover .box-lid {
+    transform: translateY(-20px) rotate(-5deg);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* --- PAGE 2: PASSWORD --- */
+.login-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    max-width: 400px;
+    margin: 100px auto;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 20px 0;
+    border: 2px solid var(--secondary);
+    border-radius: 10px;
+    outline: none;
+    font-size: 1rem;
+}
+
+/* --- PAGE 3: DASHBOARD --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+@media (min-width: 768px) {
+    .grid-container { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+    background: rgba(255,255,255,0.8);
+    padding: 30px;
+    border-radius: 15px;
+    transition: 0.3s;
+    cursor: pointer;
+    border-bottom: 5px solid var(--primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover { transform: translateY(-5px); }
+.card h3 { margin-bottom: 10px; }
+.card span { font-size: 3rem; display: block; margin-bottom: 15px; }
+
+.locked {
+    filter: grayscale(1);
+    opacity: 0.7;
+    pointer-events: none;
+}
+.locked::after {
+    content: "🔒";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+}
+
+/* --- PAGE 4: MEMORIES --- */
+.slider {
+    position: relative;
+    max-width: 600px;
+    margin: 20px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.slide { display: none; }
+.slide.active { display: block; animation: fade 1s; }
+.slide img { width: 100%; display: block; }
+.caption { padding: 15px; background: white; font-style: italic; }
+
+@keyframes fade { from {opacity: .4} to {opacity: 1} }
+
+/* --- PAGE 6: REASONS --- */
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+.flip-card {
+    background-color: transparent;
+    height: 200px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+.flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: var(--shadow);
+}
+.flip-front { background: white; color: var(--primary); font-weight: bold; }
+.flip-back { background: var(--primary); color: white; transform: rotateY(180deg); font-size: 0.9rem; }
+
+/* --- PAGE 8: TIMELINE --- */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 40px auto;
+}
+.timeline-item {
+    padding: 20px;
+    background: white;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-out;
+    border-left: 4px solid var(--primary);
+}
+.timeline-item.visible { opacity: 1; transform: translateY(0); }
+
+/* --- PAGE 9: FINAL --- */
+.final-content {
+    max-width: 600px;
+    margin: 50px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    line-height: 1.8;
+}
+.typewriter {
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+}

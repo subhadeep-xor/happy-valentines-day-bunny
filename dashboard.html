@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Box Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles for the Locked State */
+        .card.locked {
+            filter: grayscale(1);
+            opacity: 0.7;
+            pointer-events: none; /* Prevents clicking */
+            background: #eee;
+        }
+        .card.locked::after {
+            content: "🔒";
+            font-size: 2rem;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* Temporary Reset Button for Testing */
+        .reset-btn {
+            margin-top: 40px;
+            padding: 10px 20px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            opacity: 0.7;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-bg"></div>
+    <div class="container">
+        <h1>Welcome, My Love ❤️</h1>
+        <p>Explore every section to unlock the final surprise.</p>
+        
+        <div class="grid-container">
+            <a href="memory.html" class="card" onclick="markVisited('visited_memories')">
+                <span>📸</span>
+                <h3>Our Memories</h3>
+                <p>A look back at us.</p>
+            </a>
+
+            <a href="songs.html" class="card" onclick="markVisited('visited_songs')">
+                <span>🎵</span>
+                <h3>Our Songs</h3>
+                <p>Music that feels like you.</p>
+            </a>
+
+            <a href="reasons.html" class="card" onclick="markVisited('visited_reasons')">
+                <span>💌</span>
+                <h3>100 Reasons</h3>
+                <p>Why I love you.</p>
+            </a>
+
+            <a href="funny.html" class="card" onclick="markVisited('visited_funny')">
+                <span>😂</span>
+                <h3>Funny Moments</h3>
+                <p>The times we laughed.</p>
+            </a>
+
+            <a href="timeline.html" class="card" onclick="markVisited('visited_timeline')">
+                <span>📅</span>
+                <h3>Our Timeline</h3>
+                <p>How it all started.</p>
+            </a>
+
+            <div id="final-card" class="card locked">
+                <span>🎁</span>
+                <h3>Locked</h3>
+                <p>Visit all others first.</p>
+            </div>
+        </div>
+
+        <button class="reset-btn" onclick="resetProgress()">🔄 Reset & Lock Everything</button>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        // 1. HELPER TO SAVE PROGRESS
+        function markVisited(key) {
+            localStorage.setItem(key, 'true');
+        }
+
+        // 2. CHECK PROGRESS (Runs every time page loads)
+        function checkUnlockStatus() {
+            const keys = [
+                'visited_memories', 
+                'visited_songs', 
+                'visited_reasons', 
+                'visited_funny', 
+                'visited_timeline'
+            ];
+
+            // Check if ALL keys exist in localStorage
+            const allVisited = keys.every(key => localStorage.getItem(key) === 'true');
+
+            const finalCard = document.getElementById('final-card');
+
+            if (allVisited) {
+                // UNLOCK IT
+                finalCard.classList.remove('locked');
+                finalCard.style.background = "#fff0f3"; 
+                finalCard.style.borderBottom = "5px solid #ff4d6d";
+                finalCard.style.cursor = "pointer";
+                finalCard.style.filter = "none";
+                finalCard.style.opacity = "1";
+                finalCard.style.pointerEvents = "auto";
+                
+                finalCard.innerHTML = `
+                    <span>🎁</span>
+                    <h3>Final Surprise</h3>
+                    <p>Open Me! ❤️</p>
+                `;
+
+                finalCard.onclick = function() {
+                    window.location.href = 'final.html';
+                };
+            } else {
+                // ENSURE IT STAYS LOCKED (If progress was reset)
+                finalCard.classList.add('locked');
+                finalCard.removeAttribute('style'); // Remove inline styles
+                finalCard.innerHTML = `
+                    <span>🎁</span>
+                    <h3>Locked</h3>
+                    <p>Visit all others first.</p>
+                `;
+                finalCard.onclick = null;
+            }
+        }
+
+        // 3. RESET FUNCTION (Connects to the button)
+        function resetProgress() {
+            localStorage.clear();
+            alert("Progress Reset! The box is now Locked again.");
+            location.reload(); // Refresh page to see the lock
+        }
+
+        // Run check immediately on load
+        window.addEventListener('pageshow', checkUnlockStatus);
+        window.addEventListener('load', checkUnlockStatus);
+    </script>
+</body>
+</html>

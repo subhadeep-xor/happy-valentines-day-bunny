@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Reasons Why</title>
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: sans-serif; /* Fallback font */
+            background: linear-gradient(135deg, #fff5e4, #ffb6c1); /* Hardcoded colors */
+            min-height: 100vh;
+            text-align: center;
+            color: #333;
+            padding-bottom: 50px;
+        }
+
+        .container { 
+            width: 95%; 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            padding: 20px; 
+        }
+
+        h2 { 
+            color: #ff4d6d; /* Dark Pink */
+            margin-bottom: 10px; 
+            font-size: 2rem;
+        }
+
+        /* --- THE GRID (Small Tiles) --- */
+        .reasons-grid {
+            display: grid;
+            /* Forces columns to be roughly 70px wide */
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        /* --- FLIP CARD PHYSICS --- */
+        .flip-card {
+            background-color: transparent;
+            aspect-ratio: 1 / 1; /* Forces PERFECT SQUARE */
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.4s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* FRONT & BACK COMMON STYLES */
+        .flip-front, .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Safari Fix */
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            padding: 2px;
+        }
+
+        /* FRONT: White Box with Pink Number */
+        .flip-front {
+            background-color: #ffffff;
+            color: #ff4d6d; /* FORCE PINK TEXT */
+            border: 2px solid #ffb6c1;
+            font-weight: 800;
+            font-size: 1.2rem;
+            z-index: 2;
+        }
+
+        /* BACK: Pink Box with White Text */
+        .flip-back {
+            background-color: #ff4d6d; /* FORCE PINK BACKGROUND */
+            color: #ffffff; /* FORCE WHITE TEXT */
+            transform: rotateY(180deg);
+            font-size: 0.6rem; 
+            line-height: 1.1;
+            font-weight: 600;
+            overflow: hidden;
+            word-wrap: break-word;
+        }
+
+        /* Button Style */
+        .btn {
+            background: white;
+            color: #ff4d6d;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: inline-block;
+            margin-top: 30px;
+            border: 2px solid #ff4d6d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>100 Reasons</h2>
+        <p style="opacity: 0.8; font-size: 0.9rem;">Tap the tiles ❤️</p>
+        
+        <div class="reasons-grid" id="grid"></div>
+
+        <a href="dashboard.html" class="btn">Back to Box</a>
+    </div>
+
+    <script>
+        // --- 1. UNLOCK LOGIC ---
+        // We use try-catch so if this fails, the rest still runs
+        try {
+            localStorage.setItem('visited_reasons', 'true');
+        } catch (e) {
+            console.log("Local Storage not supported");
+        }
+
+        // --- 2. GENERATE BOXES ---
+        const reasonsList = [
+            "Your Smile", "Your Laugh", "Your Eyes", "Your Kindness", "Your Hugs",
+            "Your Scent", "Your Jokes", "Your Style", "Your Voice", "Your Kiss",
+            "Your Soul", "Your Brain", "Your Heart", "Your Touch", "Your Face",
+            "Your Support", "Your Love", "Your Calm", "Your Fire", "Your Light",
+            "Safe Place", "My Home", "My Joy", "My Peace", "My Rock",
+            "Best Friend", "Soulmate", "Partner", "My World", "My Life",
+            "Cute Sneezes", "Sleepy Voice", "Morning Texts", "Late Talks", "Our Trips",
+            "Inside Jokes", "Good Vibes", "Pure Magic", "True Love", "Loyalty",
+            "Understanding", "Patience", "Respect", "Trust", "Growth",
+            "Dreamer", "Believer", "Fighter", "Winner", "Angel",
+            "Gorgeous", "Beautiful", "Pretty", "Sexy", "Hot",
+            "Everything", "Always", "Forever", "Endless", "Timeless",
+            "Soft Hands", "Warm Skin", "Your Gaze", "Your Walk", "Your Dance",
+            "No Drama", "Just Us", "We Fit", "Perfect Match", "Destiny",
+            "You Listen", "You Care", "You Give", "You Help", "You Heal",
+            "Sunshine", "Moonlight", "Starlight", "My Sky", "My Ocean",
+            "First Date", "First Kiss", "Our Song", "Our Story", "Our Future",
+            "Adventure", "Laughter", "Cuddles", "Comfort", "Warmth",
+            "I Choose You", "I Need You", "I Want You", "Only You", "Just You",
+            "Day One", "Today", "Tomorrow", "Always", "I LOVE YOU"
+        ];
+
+        const grid = document.getElementById('grid');
+
+        // Loop 100 times
+        for (let i = 0; i < 100; i++) {
+            const card = document.createElement('div');
+            card.classList.add('flip-card');
+
+            // Fallback text if list runs out
+            const text = reasonsList[i] ? reasonsList[i] : "Love You";
+
+            card.innerHTML = `
+                <div class="flip-inner">
+                    <div class="flip-front">${i + 1}</div>
+                    <div class="flip-back">${text}</div>
+                </div>
+            `;
+            
+            // Toggle Flip on Click
+            card.onclick = function() {
+                this.classList.toggle('flipped');
+            };
+
+            grid.appendChild(card);
+        }
+    </script>
+</body>
+</html>
